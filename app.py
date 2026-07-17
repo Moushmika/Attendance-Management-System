@@ -6,17 +6,21 @@ app = Flask(__name__)
 def home():
     return render_template("index.html")
 
-@app.route("/login", methods=["GET", "POST"])
+@app.route("/login", methods=["GET","POST"])
 def login():
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
 
         if username == "admin" and password == "admin123":
-            return "Login successful! Welcome Admin"
+            return redirect(url_for("dashboard"))
         else:
             return "Invalid Username or Password"
     return render_template("login.html")
 
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True) 
