@@ -16,9 +16,8 @@ def login():
         connection = sqlite3.connect("attendance.db")
         cursor = connection.cursor()
 
-        cursor.execute("SELECT * FROM users WHERE username=? AND password=?",
-                       (username,password))
-        
+        cursor.execute("SELECT * FROM users WHERE username=? AND password=?",(username,password))
+                       
         user = cursor.fetchone()
         connection.close()
 
